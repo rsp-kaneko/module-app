@@ -1,0 +1,21 @@
+import { Box } from "@mui/material";
+import { FC } from "react";
+
+const RootAside: FC = () => {
+    return (
+        <aside>
+            <Box sx={{
+                position: "fixed",
+                width: 240,
+                backgroundColor: "#aaa",
+                left: 0,
+                top: 0,
+                bottom: 0
+            }}>
+                
+            </Box>
+        </aside>
+    )
+}
+
+export default RootAside
