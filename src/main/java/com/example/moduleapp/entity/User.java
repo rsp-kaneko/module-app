@@ -36,7 +36,7 @@ public class User {
     private String password;
 
     @Column(name = "delete_flg")
-    private Integer deleteFlg;
+    private Integer deleteFlg = 0;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private Timestamp createdAt;
