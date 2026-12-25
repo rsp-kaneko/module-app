@@ -17,7 +17,7 @@ const RootLayout: FC<Props> = ({children}) => {
             {AUTH.status !== "guest" && <RootAside />}
             <main>
                 <Box sx={{
-                    ml: AUTH.status === "guest" ? "none" : {xs: 0, md: "240px"}
+                    ml: AUTH.status === "guest" ? "none" : {xs: 0, md: "320px"}
                 }}>
                     <RootHeader />
                     <Box sx={{m: 2}}>

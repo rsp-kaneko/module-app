@@ -15,7 +15,7 @@ import lombok.Data;
 @Entity
 @Table(name = "parts_items")
 @Data
-public class PartsItem {
+public class PartsItemEntity {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,11 +24,15 @@ public class PartsItem {
 
     @ManyToOne
     @JoinColumn(name = "parts_category_id")
-    private PartsCategory partsCategory;
+    private PartsCategoryEntity partsCategory;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user;
+    private UserEntity user;
+    
+    @ManyToOne
+    @JoinColumn(name = "bike_id")
+    private BikeEntity bike;
 
     @Column(name = "parts_name")
     private String partsName;

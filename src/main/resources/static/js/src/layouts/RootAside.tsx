@@ -6,11 +6,12 @@ const RootAside: FC = () => {
         <aside>
             <Box sx={{
                 position: "fixed",
-                width: 240,
-                backgroundColor: "#aaa",
+                width: 320,
+                backgroundColor: "#777",
                 left: 0,
                 top: 0,
-                bottom: 0
+                bottom: 0,
+                display: {xs: "none", md: "block"}
             }}>
                 
             </Box>

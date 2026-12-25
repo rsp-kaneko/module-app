@@ -13,9 +13,9 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "users")
+@Table(name = "bikes")
 @Data
-public class User {
+public class BikeEntity {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,17 +23,23 @@ public class User {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "role_id")
-    private Role role;
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
 
-    @Column(name = "user_name")
-    private String userName;
+    @Column(name = "maker_name")
+    private String makerName;
 
-    @Column(name = "email")
-    private String email;
+    @Column(name = "model_name")
+    private String modelName;
 
-    @Column(name = "password")
-    private String password;
+    @Column(name = "price")
+    private Integer price;
+
+    @Column(name = "purchase_date")
+    private Timestamp purchaseDate;
+
+    @Column(name = "spec_json")
+    private String specJson;
 
     @Column(name = "delete_flg")
     private Integer deleteFlg = 0;
@@ -43,5 +49,5 @@ public class User {
 
     @Column(name = "updated_at", insertable = false, updatable = false)
     private Timestamp updatedAt;
-
+    
 }

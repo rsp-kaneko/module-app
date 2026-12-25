@@ -4,9 +4,10 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.moduleapp.entity.User;
+import com.example.moduleapp.entity.UserEntity;
 
-public interface UserRepository extends JpaRepository<User, Integer> {
+public interface UserRepository extends JpaRepository<UserEntity, Integer> {
 
-    Optional<User> findByEmailAndDeleteFlg(String email, Integer deleteFlg);
+    UserEntity findByIdAndDeleteFlg(int userId, int deleteFlg);
+    Optional<UserEntity> findByEmailAndDeleteFlg(String email, Integer deleteFlg);
 }

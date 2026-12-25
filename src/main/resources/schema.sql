@@ -17,6 +17,20 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- bikes
+CREATE TABLE IF NOT EXISTS bikes (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    maker_name VARCHAR(255),
+    model_name VARCHAR(255) NOT NULL,
+    price INT,
+    purchase_date DATETIME,
+    spec_json JSON,
+    delete_flg INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- parts_categories
 CREATE TABLE IF NOT EXISTS parts_categories (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -29,6 +43,7 @@ CREATE TABLE IF NOT EXISTS parts_items (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     parts_category_id INT NOT NULL,
     user_id INT NOT NULL,
+    bike_id INT NOT NULL,
     parts_name VARCHAR(255) NOT NULL,
     price INT,
     changed_at DATETIME,

@@ -9,16 +9,19 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "roles")
+@Table(name = "parts_categories")
 @Data
-public class Role {
+public class PartsCategoryEntity {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "role_name")
-    private String roleName;
+    @Column(name = "category_name")
+    private String categoryName;
+
+    @Column(name = "category_type")
+    private String categoryType;
 
 }

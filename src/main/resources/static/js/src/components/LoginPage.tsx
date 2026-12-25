@@ -1,11 +1,12 @@
 import { useState, type SubmitEvent } from 'react';
-import { AuthError, login, type User } from '../api';
+import { AuthError, login } from '../api';
 import RootLayout from '../layouts/RootLayout';
 import { Box, Button, CardActions, CardContent, Checkbox, Divider, FormControlLabel, Stack } from '@mui/material';
 import FormInput from './forms/FormInput';
 import { Email, Key, Login } from '@mui/icons-material';
 import CustomCard from './cards/CustomCard';
 import { useRootContext } from '../contexts/RootContext';
+import { User } from '../hooks/useUser';
 
 type Props = {
   onLogin: (user: User) => void;

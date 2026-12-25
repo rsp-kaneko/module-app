@@ -2,13 +2,7 @@
 // 認証はセッション(Cookie: JSESSIONID)ベース。更新系リクエストには CSRF トークンを付与する。
 
 import axios from 'axios';
-
-export type User = {
-  id: number;
-  userName: string;
-  email: string;
-  roles: string[];
-};
+import { User } from './hooks/useUser';
 
 export class AuthError extends Error {}
 

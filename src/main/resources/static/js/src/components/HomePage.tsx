@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { logout, type User } from '../api';
+import { logout } from '../api';
+import { User } from '../hooks/useUser';
+import RootLayout from '../layouts/RootLayout';
+import { Box } from '@mui/material';
 
 type Props = {
   user: User;
@@ -7,35 +9,22 @@ type Props = {
 };
 
 export default function HomePage({ user, onLogout }: Props) {
-  const [error, setError] = useState<string | null>(null);
 
   const handleLogout = async () => {
-    setError(null);
     try {
       await logout();
       onLogout();
     } catch {
-      setError('ログアウトに失敗しました');
+      alert("ログアウト失敗");
     }
   };
+  console.log(user);
 
   return (
-    <main className="card">
-      <h1>ようこそ、{user.userName} さん</h1>
-      <dl>
-        <dt>メールアドレス</dt>
-        <dd>{user.email}</dd>
-        <dt>権限</dt>
-        <dd>{user.roles.join(', ')}</dd>
-      </dl>
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-      <button type="button" onClick={handleLogout}>
-        ログアウト
-      </button>
-    </main>
+    <RootLayout>
+      <Box>
+       
+      </Box>
+    </RootLayout>
   );
 }

@@ -8,7 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.example.moduleapp.entity.User;
+import com.example.moduleapp.entity.UserEntity;
 
 import lombok.Getter;
 
@@ -34,7 +34,7 @@ public class LoginUser implements UserDetails, CredentialsContainer {
         this.authorities = authorities;
     }
 
-    public static LoginUser from(User user) {
+    public static LoginUser from(UserEntity user) {
         String roleName = user.getRole().getRoleName();
         return new LoginUser(
             user.getId(),
