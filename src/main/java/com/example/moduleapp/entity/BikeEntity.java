@@ -1,6 +1,10 @@
 package com.example.moduleapp.entity;
 
+import java.sql.Date;
 import java.sql.Timestamp;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,9 +40,10 @@ public class BikeEntity {
     private Integer price;
 
     @Column(name = "purchase_date")
-    private Timestamp purchaseDate;
+    private Date purchaseDate;
 
-    @Column(name = "spec_json")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "spec_json", columnDefinition = "json")
     private String specJson;
 
     @Column(name = "delete_flg")

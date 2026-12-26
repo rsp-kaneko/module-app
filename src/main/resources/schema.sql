@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS bikes (
     maker_name VARCHAR(255),
     model_name VARCHAR(255) NOT NULL,
     price INT,
-    purchase_date DATETIME,
+    purchase_date DATE,
     spec_json JSON,
     delete_flg INT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

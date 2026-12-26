@@ -9,6 +9,7 @@ import com.example.moduleapp.entity.UserEntity;
 
 public interface BikeRepository extends JpaRepository<BikeEntity, Integer> {
 
+    BikeEntity findByIdAndDeleteFlg(Integer id, Integer deleteFlg);
     List<BikeEntity> findByUserAndDeleteFlgOrderByPurchaseDateDesc(UserEntity user, int deleteFlg);
 
 }

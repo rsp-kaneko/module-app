@@ -26,14 +26,15 @@ const useParts = () => {
     const REQUEST_URI = "/api/parts";
     const [partsCategories, setPartsCategories] = useState<PartsCategory[]>([]);
 
+    // 全パーツカテゴリー取得
     const getPartsCategories = useCallback(async () => {
         api.get(REQUEST_URI+"/getCategories")
             .then((response) => {
                 const {status, error, partsCategories} = response.data;
-                if (status !== 200) {
-                    console.error(error);
-                } else {
+                if (status === 200) {
                     setPartsCategories(partsCategories);
+                } else {
+                    console.error(error);
                 }
             })
             .catch((error) => console.error(error));
