@@ -9,6 +9,7 @@ import com.example.moduleapp.entity.BikeEntity;
 import com.example.moduleapp.entity.UserEntity;
 import com.example.moduleapp.repository.BikeRepository;
 import com.example.moduleapp.repository.UserRepository;
+import com.example.moduleapp.security.LoginUser;
 import com.example.moduleapp.service.BikeService;
 
 import lombok.RequiredArgsConstructor;
@@ -19,9 +20,10 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -38,11 +40,11 @@ public class BikeController {
     private final BikeRepository bikeRepository;
     private final BikeService bikeService;
 
-    @GetMapping("/getUserBikes")
-    public Object getUserBikes(@RequestParam Integer userId) {
+    @PostMapping("/getUserBikes")
+    public Object getUserBikes(@AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
-            UserEntity user = this.userRepository.findByIdAndDeleteFlg(userId, StatusConfig.ACTIVE);
+            UserEntity user = this.userRepository.findByIdAndDeleteFlg(loginUser.getId(), StatusConfig.ACTIVE);
             List<BikeEntity> bikes = this.bikeRepository.findByUserAndDeleteFlgOrderByPurchaseDateDesc(user, StatusConfig.ACTIVE);
             response.put("bikes", bikes);
             response.put("status", HttpStatus.OK.value());
@@ -58,10 +60,10 @@ public class BikeController {
     }
 
     @PostMapping("/createBike")
-    public Object createBike(@RequestBody(required = false) BikeRequest request) {
+    public Object createBike(@RequestBody(required = false) BikeRequest request, @AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
-            this.bikeService.createBike(request);
+            this.bikeService.createBike(request, loginUser.getId());
             response.put("status", HttpStatus.OK.value());
 
         } catch (Exception e) {
@@ -75,10 +77,10 @@ public class BikeController {
     }
     
     @PutMapping("/{id}/editBike")
-    public Object editBike(@RequestBody(required = false) BikeRequest request) {
+    public Object editBike(@RequestBody(required = false) BikeRequest request, @AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
-            this.bikeService.editBike(request);
+            this.bikeService.editBike(request, loginUser.getId());
             response.put("status", HttpStatus.OK.value());
 
         } catch (Exception e) {
@@ -92,10 +94,10 @@ public class BikeController {
     }
 
     @DeleteMapping("/{id}/deleteBike")
-    public Object deleteBike(@RequestParam Integer id) {
+    public Object deleteBike(@PathVariable Integer id, @AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
-            this.bikeService.deleteBike(id);
+            this.bikeService.deleteBike(id, loginUser.getId());
             response.put("status", HttpStatus.OK.value());
 
         } catch (Exception e) {

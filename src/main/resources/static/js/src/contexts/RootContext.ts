@@ -1,7 +1,7 @@
 import { createContext, Dispatch, SetStateAction, useContext } from "react";
 import { User } from "../hooks/useUser";
 
-export type AuthState = { status: 'guest' } | { status: 'authenticated'; user: User };
+export type AuthState = { status: 'guest'; user?: User; } | { status: 'authenticated'; user: User; };
 export type TopAlertProps = {
     action: boolean
     type: "info" | "success" | "warning" | "error"

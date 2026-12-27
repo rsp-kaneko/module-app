@@ -2,6 +2,8 @@ package com.example.moduleapp.entity;
 
 import java.sql.Timestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -32,6 +34,7 @@ public class UserEntity {
     @Column(name = "email")
     private String email;
 
+    @JsonIgnore // パスワードハッシュを API の応答に含めない
     @Column(name = "password")
     private String password;
 
