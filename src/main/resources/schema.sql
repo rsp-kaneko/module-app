@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS parts_items (
     bike_id INT NOT NULL,
     parts_name VARCHAR(255) NOT NULL,
     price INT,
-    changed_at DATETIME,
+    changed_at DATE,
     delete_flg INT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

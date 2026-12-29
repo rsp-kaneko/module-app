@@ -50,7 +50,7 @@ const useBike = () => {
     // ユーザーの全バイクデータ取得
     const getUserBikes = useCallback(() => {
         setLoading(true);
-        api.post(REQUEST_URI+"/getUserBikes")
+        api.get(REQUEST_URI+"/getUserBikes")
             .then((response) => {
                 const {status, error, bikes} = response.data;
                 if (status === 200) {
@@ -81,9 +81,9 @@ const useBike = () => {
     }, []);
 
     // バイクデータ更新
-    const editBike = useCallback((data: BikeData) => {
+    const updateBike = useCallback((data: BikeData) => {
         setLoading(true);
-        api.put(REQUEST_URI+`/${data.id}/editBike`, data)
+        api.put(REQUEST_URI+`/${data.id}/updateBike`, data)
             .then((response) => {
                 const {status, error} = response.data;
                 if (status === 200) {
@@ -122,7 +122,7 @@ const useBike = () => {
         setData,
         getUserBikes,
         createBike,
-        editBike,
+        updateBike,
         deleteBike
     };
 };

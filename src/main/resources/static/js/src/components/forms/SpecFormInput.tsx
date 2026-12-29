@@ -52,7 +52,7 @@ const SpecFormInput: FC<Props> = ({items, onChange}) => {
             ))}
             <Button
                 variant="contained"
-                color="warning"
+                color="info"
                 size="small"
                 startIcon={<Add />}
                 onClick={() => onChange([...items, createSpecItem()])}

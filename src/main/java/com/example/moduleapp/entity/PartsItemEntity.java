@@ -1,5 +1,6 @@
 package com.example.moduleapp.entity;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
@@ -41,7 +42,7 @@ public class PartsItemEntity {
     private Integer price;
     
     @Column(name = "changed_at")
-    private Timestamp changedAt;
+    private Date changedAt;
 
     @Column(name = "delete_flg")
     private Integer deleteFlg = 0;

@@ -7,7 +7,7 @@ const RootAside: FC = () => {
             <Box sx={{
                 position: "fixed",
                 width: 320,
-                backgroundColor: "#777",
+                backgroundColor: "#579",
                 left: 0,
                 top: 0,
                 bottom: 0,

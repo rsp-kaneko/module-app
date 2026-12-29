@@ -7,7 +7,7 @@ const RootHeader: FC = () => {
             <Box sx={{
                 width: "100%",
                 height: 64,
-                backgroundColor: "#aaa",
+                backgroundColor: "#357",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",

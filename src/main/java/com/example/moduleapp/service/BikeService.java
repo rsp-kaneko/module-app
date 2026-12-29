@@ -41,7 +41,7 @@ public class BikeService {
     }
 
     @Transactional
-    public void editBike(BikeRequest request, Integer userId) {
+    public void updateBike(BikeRequest request, Integer userId) {
         BikeEntity entity = this.findOwnBike(request.getId(), userId);
         entity.setMakerName(request.getMakerName());
         entity.setModelName(request.getModelName());

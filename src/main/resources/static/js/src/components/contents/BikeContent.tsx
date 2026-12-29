@@ -1,28 +1,20 @@
+import { alpha, Box, CircularProgress, Typography } from "@mui/material";
 import { FC, useEffect, useState } from "react";
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
-import { Add } from "@mui/icons-material";
+import BikeCard from "../cards/BikeCard";
+import CreateBikeCard from "../cards/CreateBikeCard";
+import BikeFormDialog from "../dialogs/BikeFormDialog";
+import ConfirmDialog from "../dialogs/ConfirmDialog";
 import useBike, { Bike, BikeData } from "../../hooks/useBike";
 import { useRootContext } from "../../contexts/RootContext";
-import BikeCard from "../cards/BikeCard";
-import ConfirmDialog from "../dialogs/ConfirmDialog";
-import BikeForm from "../forms/BikeForm";
+import { Warning } from "@mui/icons-material";
 
 const BikeContent: FC = () => {
     const {REFRESH} = useRootContext();
-    const {
-        loading,
-        bikes,
-        data,
-        setData,
-        getUserBikes,
-        createBike,
-        editBike,
-        deleteBike
-    } = useBike();
+    const {loading, data, setData, bikes, getUserBikes, createBike, updateBike, deleteBike} = useBike();
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [deleteTarget, setDeleteTarget] = useState<Bike | null>(null);
 
-    // 初回表示時、および登録・更新・削除の成功時（REFRESH更新時）に一覧へ戻して再取得
+    // 初回表示時、および登録・更新・削除の成功時（REFRESH更新時）にダイアログを閉じて再取得
     useEffect(() => {
         setIsFormOpen(false);
         getUserBikes();
@@ -53,7 +45,7 @@ const BikeContent: FC = () => {
 
     const handleSubmit = (submitData: BikeData) => {
         if (submitData.id) {
-            editBike(submitData);
+            updateBike(submitData);
         } else {
             createBike(submitData);
         }
@@ -64,57 +56,55 @@ const BikeContent: FC = () => {
         deleteBike(bike.id);
     };
 
-    if (isFormOpen) {
-        return (
-            <section>
-                <BikeForm
+    return (
+        <>
+            <Box sx={{
+                backgroundColor: alpha("#579", 0.2),
+                border: "6px solid #579",
+                padding: {xs: 1.5, sm: 2},
+                borderRadius: 6,
+                display: "grid",
+                // 画面幅に応じて列数を自動調整（1列あたり最小300px、狭い画面では1列）
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
+                gap: 2
+            }}>
+                <CreateBikeCard onClick={handleOpenCreate} />
+                {bikes.map((bike) => (
+                    <BikeCard
+                        key={bike.id}
+                        bike={bike}
+                        disabled={loading}
+                        onEdit={handleOpenEdit}
+                        onDelete={setDeleteTarget}
+                    />
+                ))}
+                {bikes.length === 0 && (
+                    <Box sx={{
+                        gridColumn: "1 / -1",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        color: "#777",
+                        minHeight: 200
+                    }}>
+                        {loading ? <CircularProgress color="inherit" /> : (
+                            <Box sx={{textAlign: "center"}}>
+                                <Warning sx={{fontSize: {xs: "5rem", sm: "8rem"}}} />
+                                <Typography component="h5" sx={{fontWeight: "bold"}}>バイクデータがありません</Typography>
+                            </Box>
+                        )}
+                    </Box>
+                )}
+            </Box>
+
+            {isFormOpen && (
+                <BikeFormDialog
                     data={data}
                     setData={setData}
                     loading={loading}
                     onSubmit={handleSubmit}
-                    onCancel={() => setIsFormOpen(false)}
+                    onClose={() => setIsFormOpen(false)}
                 />
-            </section>
-        );
-    }
-
-    return (
-        <section>
-            <Box sx={{display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2}}>
-                <Typography component="h2" sx={{color: "#555", fontWeight: "bold", fontSize: "1.2rem"}}>
-                    バイク一覧
-                </Typography>
-                <Button
-                    variant="contained"
-                    color="warning"
-                    startIcon={<Add />}
-                    onClick={handleOpenCreate}
-                >
-                    新規登録
-                </Button>
-            </Box>
-
-            {bikes.length === 0 ? (
-                <Box sx={{textAlign: "center", color: "#555", py: 8}}>
-                    {loading ? <CircularProgress color="warning" /> : "バイクが登録されていません"}
-                </Box>
-            ) : (
-                <Box sx={{
-                    display: "grid",
-                    gridTemplateColumns: {xs: "minmax(0, 1fr)", lg: "repeat(2, minmax(0, 1fr))"},
-                    alignItems: "start",
-                    gap: 2
-                }}>
-                    {bikes.map((bike) => (
-                        <BikeCard
-                            key={bike.id}
-                            bike={bike}
-                            disabled={loading}
-                            onEdit={handleOpenEdit}
-                            onDelete={setDeleteTarget}
-                        />
-                    ))}
-                </Box>
             )}
 
             {deleteTarget && (
@@ -126,8 +116,8 @@ const BikeContent: FC = () => {
                     onCancel={() => setDeleteTarget(null)}
                 />
             )}
-        </section>
-    );
+        </>
+    )
 };
 
 export default BikeContent;

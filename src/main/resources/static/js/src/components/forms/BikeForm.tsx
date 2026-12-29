@@ -1,7 +1,6 @@
 import { CalendarMonth, CurrencyYen, Factory, Save, TwoWheeler } from "@mui/icons-material"
-import { Button, CardActions, CardContent, Divider, Stack } from "@mui/material"
+import { alpha, Button, DialogActions, DialogContent, Stack } from "@mui/material"
 import { Dispatch, FC, SetStateAction, useState, type SubmitEvent } from "react"
-import CustomCard from "../cards/CustomCard"
 import FormField from "./FormField"
 import FormInput from "./FormInput"
 import SpecFormInput from "./SpecFormInput"
@@ -32,6 +31,7 @@ const validate = (data: BikeData, specItems: SpecItem[]): string | undefined => 
     return undefined
 }
 
+// Dialog の中で使用する（入力欄だけスクロールし、ボタンは常に下部に表示）
 const BikeForm: FC<Props> = ({data, setData, loading, onSubmit, onCancel}) => {
     const {SET_ALERT} = useRootContext()
     const [specItems, setSpecItems] = useState<SpecItem[]>(() => parseSpecJson(data.specJson))
@@ -57,75 +57,71 @@ const BikeForm: FC<Props> = ({data, setData, loading, onSubmit, onCancel}) => {
     }
 
     return (
-        <CustomCard
-            title={isEdit ? "バイク編集" : "バイク登録"}
-            avatarIcon={<TwoWheeler />}
-            width={640}
+        <form
+            onSubmit={handleSubmit}
+            style={{display: "flex", flexDirection: "column", flex: "1 1 auto", minHeight: 0}}
         >
-            <form onSubmit={handleSubmit}>
-                <CardContent sx={{px: {xs: 3, md: 5}}}>
-                    <Stack spacing={3}>
-                        <FormField label="メーカー名">
-                            <FormInput
-                                type="text"
-                                label="メーカー名"
-                                icon={<Factory />}
-                                value={data.makerName}
-                                onChange={(e) => updateData({makerName: e.target.value})}
-                            />
-                        </FormField>
-                        <FormField label="モデル名" required>
-                            <FormInput
-                                type="text"
-                                label="モデル名"
-                                icon={<TwoWheeler />}
-                                value={data.modelName}
-                                onChange={(e) => updateData({modelName: e.target.value})}
-                            />
-                        </FormField>
-                        <FormField label="価格">
-                            <FormInput
-                                type="number"
-                                label="価格"
-                                icon={<CurrencyYen />}
-                                value={data.price}
-                                onChange={(e) => updateData({
-                                    price: e.target.value === "" ? undefined : Number(e.target.value)
-                                })}
-                            />
-                        </FormField>
-                        <FormField label="購入日" required>
-                            <FormInput
-                                type="date"
-                                label="購入日"
-                                icon={<CalendarMonth />}
-                                value={data.purchaseDate}
-                                onChange={(e) => updateData({purchaseDate: e.target.value})}
-                            />
-                        </FormField>
-                        <FormField label="スペック">
-                            <SpecFormInput items={specItems} onChange={setSpecItems} />
-                        </FormField>
-                    </Stack>
-                </CardContent>
-                <Divider sx={{borderColor: "#fff"}} />
-                <CardActions sx={{justifyContent: "flex-end"}}>
-                    <Button onClick={onCancel} disabled={loading} sx={{color: "#fff"}}>
-                        キャンセル
-                    </Button>
-                    <Button
-                        variant="contained"
-                        color="warning"
-                        startIcon={<Save />}
-                        type="submit"
-                        disabled={loading}
-                        loading={loading}
-                    >
-                        {isEdit ? "更新" : "登録"}
-                    </Button>
-                </CardActions>
-            </form>
-        </CustomCard>
+            <DialogContent dividers sx={{px: {xs: 2, sm: 3}, borderColor: alpha("#fff", 0.4)}}>
+                <Stack spacing={3}>
+                    <FormField label="メーカー名">
+                        <FormInput
+                            type="text"
+                            label="メーカー名"
+                            icon={<Factory />}
+                            value={data.makerName}
+                            onChange={(e) => updateData({makerName: e.target.value})}
+                        />
+                    </FormField>
+                    <FormField label="モデル名" required>
+                        <FormInput
+                            type="text"
+                            label="モデル名"
+                            icon={<TwoWheeler />}
+                            value={data.modelName}
+                            onChange={(e) => updateData({modelName: e.target.value})}
+                        />
+                    </FormField>
+                    <FormField label="価格">
+                        <FormInput
+                            type="number"
+                            label="価格"
+                            icon={<CurrencyYen />}
+                            value={data.price}
+                            onChange={(e) => updateData({
+                                price: e.target.value === "" ? undefined : Number(e.target.value)
+                            })}
+                        />
+                    </FormField>
+                    <FormField label="購入日" required>
+                        <FormInput
+                            type="date"
+                            label="購入日"
+                            icon={<CalendarMonth />}
+                            value={data.purchaseDate}
+                            onChange={(e) => updateData({purchaseDate: e.target.value})}
+                        />
+                    </FormField>
+                    <FormField label="スペック">
+                        <SpecFormInput items={specItems} onChange={setSpecItems} />
+                    </FormField>
+                </Stack>
+            </DialogContent>
+            <DialogActions sx={{px: {xs: 2, sm: 3}, py: 1.5}}>
+                <Button onClick={onCancel} disabled={loading} sx={{color: "#fff"}}>
+                    キャンセル
+                </Button>
+                <Button
+                    variant="contained"
+                    color="info"
+                    startIcon={<Save />}
+                    type="submit"
+                    disabled={loading}
+                    loading={loading}
+                >
+                    {isEdit ? "更新" : "登録"}
+                </Button>
+            </DialogActions>
+        </form>
     )
 }
 

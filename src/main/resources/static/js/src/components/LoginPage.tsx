@@ -79,7 +79,7 @@ export default function LoginPage({ onLogin }: Props) {
             <CardActions>
               <Button
                 variant="contained"
-                color="warning"
+                color="info"
                 startIcon={<Login />}
                 type="submit"
                 disabled={submitting}

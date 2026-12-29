@@ -1,41 +1,49 @@
 import { Avatar, Card, CardHeader, Typography } from "@mui/material"
+import type { SxProps, Theme } from "@mui/material/styles"
 import { FC, ReactNode } from "react"
 
 type Props = {
     width?: number | string
+    mobileWidth?: number | string
     title?: string | undefined
     subTitle?: string | undefined
     avatarIcon?: string | ReactNode | undefined
+    sx?: SxProps<Theme>
     children: ReactNode
 }
 
 const CustomCard: FC<Props> = ({
     width = "100%",
+    mobileWidth = "90%",
     title = undefined,
     subTitle = undefined,
     avatarIcon = undefined,
+    sx = [],
     children
 }) => {
     return (
-        <Card sx={{
-          width: {xs: "90%", md: width},
-          mx: "auto",
-          backgroundColor: "#aaa"
-        }}>
+        <Card sx={[
+          {
+            width: {xs: mobileWidth, md: width},
+            mx: "auto",
+            backgroundColor: "#357"
+          },
+          ...(Array.isArray(sx) ? sx : [sx])
+        ]}>
             {title && (
                 <CardHeader
                   avatar={(title && avatarIcon) && (
-                    <Avatar sx={{ bgcolor: "#e5e5e5", color: "#555" }}>
+                    <Avatar sx={{ bgcolor: "#fff", color: "#555" }}>
                       {avatarIcon}
                     </Avatar>
                   )
                   }
                   title={
-                    <Typography component="h5" sx={{color: "#fff", fontWeight: "bold", fontSize: "1.2rem"}}>{title}</Typography>
+                    <Typography component="h5" sx={{color: "#fff", fontWeight: "bold", fontSize: "1.2rem", overflowWrap: "anywhere"}}>{title}</Typography>
                   }
                   subheader={
                     subTitle && (
-                        <Typography component="span" sx={{color: "#fff"}}>{subTitle}</Typography>
+                        <Typography component="span" sx={{color: "#fff", overflowWrap: "anywhere"}}>{subTitle}</Typography>
                     )
                   }
                 />

@@ -40,7 +40,7 @@ public class BikeController {
     private final BikeRepository bikeRepository;
     private final BikeService bikeService;
 
-    @PostMapping("/getUserBikes")
+    @GetMapping("/getUserBikes")
     public Object getUserBikes(@AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
@@ -76,17 +76,17 @@ public class BikeController {
         return response;
     }
     
-    @PutMapping("/{id}/editBike")
-    public Object editBike(@RequestBody(required = false) BikeRequest request, @AuthenticationPrincipal LoginUser loginUser) {
+    @PutMapping("/{id}/updateBike")
+    public Object updateBike(@RequestBody(required = false) BikeRequest request, @AuthenticationPrincipal LoginUser loginUser) {
         Map<String, Object> response = new HashMap<>();
         try {
-            this.bikeService.editBike(request, loginUser.getId());
+            this.bikeService.updateBike(request, loginUser.getId());
             response.put("status", HttpStatus.OK.value());
 
         } catch (Exception e) {
             response.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
             response.put("error", e.getMessage());
-            log.error("[ERROR] /api/bikes/editBike");
+            log.error("[ERROR] /api/bikes/"+request.getId()+"/updateBike");
             log.error(e);
         }
 
@@ -103,7 +103,7 @@ public class BikeController {
         } catch (Exception e) {
             response.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
             response.put("error", e.getMessage());
-            log.error("[ERROR] /api/bikes/deleteBike");
+            log.error("[ERROR] /api/bikes/"+id+"/deleteBike");
             log.error(e);
         }
 
