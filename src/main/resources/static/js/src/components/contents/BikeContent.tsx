@@ -1,4 +1,4 @@
-import { alpha, Box, CircularProgress, Typography } from "@mui/material";
+import { Box, CircularProgress, Typography } from "@mui/material";
 import { FC, useEffect, useState } from "react";
 import BikeCard from "../cards/BikeCard";
 import CreateBikeCard from "../cards/CreateBikeCard";
@@ -7,6 +7,7 @@ import ConfirmDialog from "../dialogs/ConfirmDialog";
 import useBike, { Bike, BikeData } from "../../hooks/useBike";
 import { useRootContext } from "../../contexts/RootContext";
 import { Warning } from "@mui/icons-material";
+import OutlineCustomCard from "../cards/OutlineCustomCard";
 
 const BikeContent: FC = () => {
     const {REFRESH} = useRootContext();
@@ -58,44 +59,42 @@ const BikeContent: FC = () => {
 
     return (
         <>
-            <Box sx={{
-                backgroundColor: alpha("#579", 0.2),
-                border: "6px solid #579",
-                padding: {xs: 1.5, sm: 2},
-                borderRadius: 6,
-                display: "grid",
-                // 画面幅に応じて列数を自動調整（1列あたり最小300px、狭い画面では1列）
-                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
-                gap: 2
-            }}>
-                <CreateBikeCard onClick={handleOpenCreate} />
-                {bikes.map((bike) => (
-                    <BikeCard
-                        key={bike.id}
-                        bike={bike}
-                        disabled={loading}
-                        onEdit={handleOpenEdit}
-                        onDelete={setDeleteTarget}
-                    />
-                ))}
-                {bikes.length === 0 && (
-                    <Box sx={{
-                        gridColumn: "1 / -1",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        color: "#777",
-                        minHeight: 200
-                    }}>
-                        {loading ? <CircularProgress color="inherit" /> : (
-                            <Box sx={{textAlign: "center"}}>
-                                <Warning sx={{fontSize: {xs: "5rem", sm: "8rem"}}} />
-                                <Typography component="h5" sx={{fontWeight: "bold"}}>バイクデータがありません</Typography>
-                            </Box>
-                        )}
-                    </Box>
-                )}
-            </Box>
+            <OutlineCustomCard>
+                <Box sx={{
+                    display: "grid",
+                    // 画面幅に応じて列数を自動調整（1列あたり最小300px、狭い画面では1列）
+                    gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
+                    gap: 2
+                }}>                
+                    <CreateBikeCard onClick={handleOpenCreate} />
+                    {bikes.map((bike) => (
+                        <BikeCard
+                            key={bike.id}
+                            bike={bike}
+                            disabled={loading}
+                            onEdit={handleOpenEdit}
+                            onDelete={setDeleteTarget}
+                        />
+                    ))}
+                    {bikes.length === 0 && (
+                        <Box sx={{
+                            gridColumn: "1 / -1",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            color: "#777",
+                            minHeight: 200
+                        }}>
+                            {loading ? <CircularProgress color="inherit" /> : (
+                                <Box sx={{textAlign: "center"}}>
+                                    <Warning sx={{fontSize: {xs: "5rem", sm: "8rem"}}} />
+                                    <Typography component="h5" sx={{fontWeight: "bold"}}>バイクデータがありません</Typography>
+                                </Box>
+                            )}
+                        </Box>
+                    )}
+                </Box>
+            </OutlineCustomCard>
 
             {isFormOpen && (
                 <BikeFormDialog

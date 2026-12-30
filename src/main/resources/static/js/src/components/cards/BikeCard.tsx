@@ -1,4 +1,4 @@
-import { Delete, Edit, TwoWheeler } from "@mui/icons-material";
+import { Delete, Edit, PedalBike } from "@mui/icons-material";
 import { alpha, Box, Button, CardActions, CardContent, Divider, Stack, Typography } from "@mui/material";
 import { FC } from "react";
 import CustomCard from "./CustomCard";
@@ -28,7 +28,7 @@ const BikeCard: FC<Props> = ({
         <CustomCard
             title={bike.modelName}
             subTitle={bike.makerName}
-            avatarIcon={<TwoWheeler />}
+            avatarIcon={<PedalBike />}
             mobileWidth="100%"
             sx={{
                 height: {xs: "auto", sm: 400},

@@ -25,6 +25,7 @@ const CustomCard: FC<Props> = ({
         <Card sx={[
           {
             width: {xs: mobileWidth, md: width},
+            height: "100%",
             mx: "auto",
             backgroundColor: "#357"
           },
@@ -43,7 +44,7 @@ const CustomCard: FC<Props> = ({
                   }
                   subheader={
                     subTitle && (
-                        <Typography component="span" sx={{color: "#fff", overflowWrap: "anywhere"}}>{subTitle}</Typography>
+                        <Typography component="span" sx={{color: "#ccc", overflowWrap: "anywhere"}}>{subTitle}</Typography>
                     )
                   }
                 />
