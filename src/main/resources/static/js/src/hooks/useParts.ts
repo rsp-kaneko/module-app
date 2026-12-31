@@ -18,6 +18,7 @@ export type PartsItem = {
     partsName: string;
     price: number;
     changedAt: string;
+    durability: number;
     deleteFlg: number;
     createdAt: string;
     updatedAt: string;
@@ -30,6 +31,7 @@ export type PartsItemData = {
     partsName?: string;
     price?: number;
     changedAt?: string;
+    durability?: number;
 };
 
 const useParts = () => {
@@ -44,7 +46,8 @@ const useParts = () => {
         bikeId: 0,
         partsName: "",
         price: 0,
-        changedAt: ""
+        changedAt: "",
+        durability: 0
     });
 
     // 全パーツカテゴリー取得

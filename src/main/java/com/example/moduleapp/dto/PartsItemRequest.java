@@ -11,5 +11,6 @@ public class PartsItemRequest {
     private String partsName;
     private Integer price;
     private String changedAt;
+    private Integer durability;
 
 }

@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS parts_items (
     parts_name VARCHAR(255) NOT NULL,
     price INT,
     changed_at DATE,
+    durability INT,
     delete_flg INT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

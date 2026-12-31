@@ -1,5 +1,5 @@
 import { Box, CircularProgress, Typography } from "@mui/material";
-import { FC, useEffect, useState } from "react";
+import { Dispatch, FC, SetStateAction, useEffect, useState } from "react";
 import BikeCard from "../cards/BikeCard";
 import CreateBikeCard from "../cards/CreateBikeCard";
 import BikeFormDialog from "../dialogs/BikeFormDialog";
@@ -9,7 +9,15 @@ import { useRootContext } from "../../contexts/RootContext";
 import { Warning } from "@mui/icons-material";
 import OutlineCustomCard from "../cards/OutlineCustomCard";
 
-const BikeContent: FC = () => {
+type Props = {
+    selectBike: Bike | null;
+    setSelectBike: Dispatch<SetStateAction<Bike | null>>;
+};
+
+const BikeContent: FC<Props> = ({
+    selectBike,
+    setSelectBike
+}) => {
     const {REFRESH} = useRootContext();
     const {loading, data, setData, bikes, getUserBikes, createBike, updateBike, deleteBike} = useBike();
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -20,6 +28,11 @@ const BikeContent: FC = () => {
         setIsFormOpen(false);
         getUserBikes();
     }, [REFRESH]);
+
+    // 選択中のバイクが一覧にない場合（初回表示・削除後）は、購入日が最新のバイク（一覧の先頭）を選択。データがなければ null
+    useEffect(() => {
+        setSelectBike((prev) => bikes.find((bike) => bike.id === prev?.id) != null ? prev : bikes[0] ?? null);
+    }, [bikes]);
 
     const handleOpenCreate = () => {
         setData({
@@ -38,7 +51,7 @@ const BikeContent: FC = () => {
             makerName: bike.makerName ?? "",
             modelName: bike.modelName,
             price: bike.price ?? undefined,
-            purchaseDate: bike.purchaseDate ?? "",
+            purchaseDate: bike.purchaseDate ? new Date(bike.purchaseDate).toLocaleDateString("sv-SE") : "",
             specJson: bike.specJson ?? ""
         });
         setIsFormOpen(true);
@@ -71,7 +84,9 @@ const BikeContent: FC = () => {
                         <BikeCard
                             key={bike.id}
                             bike={bike}
+                            selected={bike.id === selectBike?.id}
                             disabled={loading}
+                            onSelect={setSelectBike}
                             onEdit={handleOpenEdit}
                             onDelete={setDeleteTarget}
                         />

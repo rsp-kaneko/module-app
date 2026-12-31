@@ -44,6 +44,9 @@ public class PartsItemEntity {
     @Column(name = "changed_at")
     private Date changedAt;
 
+    @Column(name = "durability")
+    private Integer durability;
+
     @Column(name = "delete_flg")
     private Integer deleteFlg = 0;
 

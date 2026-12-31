@@ -9,6 +9,7 @@ type Props = {
     subTitle?: string | undefined
     avatarIcon?: string | ReactNode | undefined
     sx?: SxProps<Theme>
+    onClick?: () => void
     children: ReactNode
 }
 
@@ -19,10 +20,11 @@ const CustomCard: FC<Props> = ({
     subTitle = undefined,
     avatarIcon = undefined,
     sx = [],
+    onClick = undefined,
     children
 }) => {
     return (
-        <Card sx={[
+        <Card onClick={onClick} sx={[
           {
             width: {xs: mobileWidth, md: width},
             height: "100%",
